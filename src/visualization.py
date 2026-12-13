@@ -98,9 +98,9 @@ def grafik4_hata_ve_sure_ciz(yakinsama_sonuclari, kayit_yolu):
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.4))
 
-    ax1.loglog(ornek_dizi, std_dizi, "o-", label="Deneysel Std. Sapma (σ)")
-    ax1.loglog(ornek_dizi, hata_dizi, "s-", label="Mutlak Hata |M̂ - M|")
-    ax1.loglog(ornek_dizi, teorik_egri, "--", color="red", label="Teorik O(N⁻¹/²) Eğimi")
+    ax1.loglog(ornek_dizi, std_dizi, "o-", label=r"Deneysel Std. Sapma ($\sigma$)")
+    ax1.loglog(ornek_dizi, hata_dizi, "s-", label=r"Mutlak Hata $|\hat{M} - M|$")
+    ax1.loglog(ornek_dizi, teorik_egri, "--", color="red", label=r"Teorik $O(N^{-1/2})$ Eğimi")
     ax1.set_xlabel("Örneklem Sayısı N (Log Ölçek)")
     ax1.set_ylabel("Hata Büyüklüğü (Log Ölçek)")
     ax1.set_title("Monte Carlo Hata Azalma Hızı (Log-Log)")
@@ -143,13 +143,13 @@ def grafik5_kesin_vs_mc_ciz(karsilastirma_satirlari, kayit_yolu):
     ax1.set_ylabel("Bağıl Hata (%) [Log Ölçek]")
     ax1.set_title("Kesin Sayıma Göre MC Yakınsama Hatası (4 vs 6 Hane)")
     ax1.grid(True, which="both", alpha=0.3)
-    ax1.legend()
+    ax1.legend(loc="lower left")
 
     ax2.set_xlabel("Örneklem Sayısı N (Log Ölçek)")
     ax2.set_ylabel("Çalışma Süresi (ms) [Log Ölçek]")
     ax2.set_title("Kesin Sayım vs Monte Carlo Hesaplama Maliyeti")
     ax2.grid(True, which="both", alpha=0.3)
-    ax2.legend(fontsize=8)
+    ax2.legend(loc="center right", fontsize=8)
 
     plt.tight_layout()
     plt.savefig(kayit_yolu, dpi=300)
